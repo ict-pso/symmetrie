@@ -2,170 +2,143 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<title>Spiegelwelt – Symmetrie üben</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kürbis-Silbenspiel</title>
 <style>
-:root{--bg:#dff1f5;--ink:#10343f;--teal:#17808f;--sun:#ffc933;--coral:#ef6a4c;--ok:#2e9e5b;--card:#fff;--axis:#9fb4bb}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
-html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:ui-rounded,"SF Pro Rounded","Avenir Next Rounded","Nunito",system-ui,sans-serif}
-body{padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom);touch-action:manipulation}
-#app{max-width:760px;margin:0 auto;padding:18px 0 40px;text-align:center}
-h1{font-size:clamp(30px,6vw,46px);margin:8px 0 4px}
-p.sub{font-size:20px;margin:0 0 22px}
-.menu{display:grid;gap:14px}
-.lv{display:flex;align-items:center;gap:16px;background:var(--card);border:0;border-radius:22px;padding:16px 20px;text-align:left;font:inherit;color:inherit;box-shadow:0 4px 0 #b9d6dd;cursor:pointer}
-.lv:active{transform:translateY(3px);box-shadow:0 1px 0 #b9d6dd}
-.lv .ic{font-size:40px;width:64px;text-align:center}
-.lv b{display:block;font-size:24px}
-.lv span{font-size:17px;opacity:.8}
-.lv .st{margin-left:auto;font-size:24px;color:var(--sun);letter-spacing:2px;text-shadow:0 1px 0 #c79600}
-.tag{display:inline-block;background:var(--teal);color:#fff;border-radius:12px;padding:2px 10px;font-size:15px;margin-bottom:4px}
-.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
-.btn{font:inherit;font-size:20px;font-weight:700;border:0;border-radius:18px;padding:12px 26px;background:var(--teal);color:#fff;box-shadow:0 4px 0 #0e5560;cursor:pointer}
-.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #0e5560}
-.btn.alt{background:#fff;color:var(--ink);box-shadow:0 4px 0 #b9d6dd}
-.btn.go{background:var(--ok);box-shadow:0 4px 0 #1d7040}
-.dots{font-size:22px;letter-spacing:6px}
-.task{font-size:clamp(20px,3.4vw,26px);font-weight:700;margin:10px 0 16px}
-.board{--s:min(64px,calc((100vw - 56px)/(var(--w)*2 + .5)));display:inline-grid;grid-template-columns:repeat(var(--w),var(--s)) calc(var(--s)*.5) repeat(var(--w),var(--s));gap:5px;background:#fff;padding:14px;border-radius:22px;box-shadow:0 4px 0 #b9d6dd}
-.cell{width:var(--s);height:var(--s);border-radius:12px;background:#eef6f8;display:flex;align-items:center;justify-content:center;position:relative}
-.cell.me{background:#fff;border:3px dashed #b5d3da;cursor:pointer}
-.cell.fix{background:#e3f0f3}
-.cell.bad{outline:4px solid var(--coral);animation:sh .4s}
-.axis{background:linear-gradient(90deg,#fff 0,#cfe0e5 45%,#9fb4bb 50%,#cfe0e5 55%,#fff 100%);border-radius:6px;margin:-3px 0}
-.dot{width:58%;height:58%;border-radius:50%;background:var(--c)}
-.fill{position:absolute;inset:0;border-radius:10px;background:var(--c)}
-.cubes{display:flex;flex-direction:column-reverse;gap:2px;width:70%;height:86%;justify-content:flex-start}
-.cubes i{display:block;flex:0 0 22%;border-radius:4px;background:var(--c);box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)}
-.num{position:absolute;right:4px;top:0;font-size:calc(var(--s)*.3);font-weight:800}
-.opts{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
-.opt{background:#fff;border:5px solid #fff;border-radius:22px;padding:10px;cursor:pointer;box-shadow:0 4px 0 #b9d6dd}
-.opt.bad{border-color:var(--coral);animation:sh .4s}
-.opt.good{border-color:var(--ok)}
-.mini{--s:min(34px,calc((100vw - 120px)/18));display:grid;grid-template-columns:repeat(6,var(--s));gap:3px}
-.mini div{width:var(--s);height:var(--s);border-radius:6px;background:#eef6f8}
-.mini div.on{background:var(--c)}
-.msg{min-height:44px;font-size:24px;font-weight:800;margin:16px 0 8px}
-.msg.ok{color:var(--ok)}.msg.no{color:var(--coral)}
-.big{font-size:80px;color:var(--sun);letter-spacing:6px;text-shadow:0 3px 0 #c79600;margin:10px 0}
-@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+:root{--bg:#fff4e0;--ink:#3b2a1a;--kuerbis:#f08a1c;--kuerbis-d:#c46a0a;--blatt:#6b8f3a;--gruen:#1f8a3b;--gruen-bg:#dff5e3;--karte:#fffdf8}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Trebuchet MS","Comic Sans MS","Segoe UI",system-ui,sans-serif;display:flex;justify-content:center;padding:16px}
+main{width:100%;max-width:640px;text-align:center}
+h1{font-size:clamp(26px,6vw,38px);margin:4px 0 2px;color:var(--kuerbis-d)}
+.sub{margin:0 0 12px;font-size:18px}
+.sterne{font-size:26px;min-height:34px;letter-spacing:4px}
+.karte{background:var(--karte);border:4px solid var(--kuerbis);border-radius:28px;padding:18px 14px 22px;margin-top:8px}
+.bild{font-size:clamp(80px,22vw,120px);line-height:1.1;cursor:pointer;background:none;border:0}
+.hoer{font-size:17px;color:var(--kuerbis-d);background:none;border:0;cursor:pointer;text-decoration:underline;font-family:inherit}
+.felder{display:flex;gap:10px;justify-content:center;margin:14px 0;flex-wrap:wrap}
+.feld{min-width:96px;height:72px;border:4px dashed var(--kuerbis);border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:700;background:#fff}
+.feld.voll{border-style:solid;background:#ffe3b8;cursor:pointer}
+.kacheln{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;min-height:76px}
+.kachel{min-width:96px;height:72px;font-size:34px;font-weight:700;font-family:inherit;border:0;border-radius:18px;background:var(--kuerbis);color:#fff;cursor:pointer;box-shadow:0 5px 0 var(--kuerbis-d)}
+.kachel:active{transform:translateY(3px);box-shadow:0 2px 0 var(--kuerbis-d)}
+.kachel:focus-visible,.feld:focus-visible,.bild:focus-visible,.weiter:focus-visible{outline:4px solid var(--blatt);outline-offset:3px}
+.kachel[disabled]{visibility:hidden}
+.rueck{min-height:64px;margin:16px auto 0;padding:12px 16px;border-radius:18px;font-size:24px;font-weight:700;color:var(--gruen);background:var(--gruen-bg);border:3px solid var(--gruen);visibility:hidden}
+.rueck.zeigen{visibility:visible;animation:pop .3s ease-out}
+@keyframes pop{from{transform:scale(.92)}to{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.rueck.zeigen{animation:none}}
+.weiter{margin-top:14px;font-size:26px;font-weight:700;font-family:inherit;padding:12px 30px;border:0;border-radius:999px;background:var(--gruen);color:#fff;cursor:pointer;box-shadow:0 5px 0 #14652a;display:none}
+.weiter.zeigen{display:inline-block}
+.ende{font-size:26px;line-height:1.5}
 </style>
 </head>
 <body>
-<div id="app"></div>
-<script>
-const app=document.getElementById('app');
-const COLORS=['#ef6a4c','#17808f','#8a5cd0','#e08a00','#2e9e5b','#d6457f'];
-const LEVELS=[
- {id:'dots',ic:'🔵',name:'Punkte spiegeln',stufe:'2. Kindergarten',task:'Tippe die Punkte auf die andere Seite der Spiegellinie.',kind:'dots',W:3,H:4},
- {id:'fill',ic:'🟧',name:'Bilder spiegeln',stufe:'1. Klasse',task:'Male die Kästchen so an, dass das Bild symmetrisch wird.',kind:'fill',W:4,H:5},
- {id:'pick',ic:'🦋',name:'Welches Bild ist symmetrisch?',stufe:'1. Klasse',task:'Tippe auf das Bild, das auf beiden Seiten gleich aussieht.',kind:'pick',W:3,H:5},
- {id:'cube',ic:'🧱',name:'Würfelhäuser spiegeln',stufe:'2. Klasse',task:'Baue das Würfelhaus gespiegelt nach. Tippe auf ein Feld, bis die Zahl stimmt.',kind:'cubes',W:3,H:2}
-];
-const stars={};
-let L,round,first,tries,done,state;
-const R=n=>Math.floor(Math.random()*n);
-const pick=a=>a[R(a.length)];
-function shuffle(a){for(let i=a.length-1;i>0;i--){const j=R(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+<main>
+  <h1>🎃 Kürbis-Silbenspiel</h1>
+  <p class="sub">Tippe die Silben in der richtigen Reihenfolge.</p>
+  <div class="sterne" id="sterne" aria-live="polite"></div>
+  <div class="karte" id="karte"></div>
+</main>
 
-function menu(){
-  app.innerHTML='<h1>🪞 Spiegelwelt</h1><p class="sub">Was ist links? Was ist rechts? Spiegle es!</p><div class="menu">'+
-  LEVELS.map((l,i)=>`<button class="lv" data-i="${i}"><span class="ic">${l.ic}</span><div><span class="tag">${l.stufe}</span><b>${l.name}</b></div><span class="st">${'★'.repeat(stars[l.id]||0)}</span></button>`).join('')+'</div>';
-  app.querySelectorAll('.lv').forEach(b=>b.onclick=()=>start(+b.dataset.i));
+<script>
+// Wörter in Silben: Bild (Emoji) + Silbenliste
+var WOERTER=[
+ {w:"Kürbis",s:["Kür","bis"],b:"🎃"},
+ {w:"Apfel",s:["Ap","fel"],b:"🍎"},
+ {w:"Birne",s:["Bir","ne"],b:"🍐"},
+ {w:"Drachen",s:["Dra","chen"],b:"🪁"},
+ {w:"Pilze",s:["Pil","ze"],b:"🍄"},
+ {w:"Igel",s:["I","gel"],b:"🦔"},
+ {w:"Nüsse",s:["Nüs","se"],b:"🥜"},
+ {w:"Blätter",s:["Blät","ter"],b:"🍂"},
+ {w:"Kastanie",s:["Kas","ta","nie"],b:"🌰"}
+];
+var LOB=["Super gemacht!","Toll!","Prima!","Das hast du gut gelöst!","Wunderbar!","Klasse!"];
+var TROST=["Fast! Probier es noch einmal. Du schaffst das!","Gut versucht! Die Silben kommen zurück, versuch es nochmal.","Noch nicht ganz – aber du bist auf dem richtigen Weg!"];
+
+var karte=document.getElementById("karte");
+var sterneEl=document.getElementById("sterne");
+var reihe,idx,gelegt,kacheln,sterne,gesperrt;
+
+function mischen(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function zufall(a){return a[Math.floor(Math.random()*a.length)]}
+function sprich(text){try{if(window.speechSynthesis){speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(text);u.lang="de-DE";u.rate=.8;speechSynthesis.speak(u)}}catch(e){}}
+
+function start(){reihe=mischen(WOERTER);idx=0;sterne=0;zeigeSterne();neueRunde()}
+function zeigeSterne(){var t="";for(var i=0;i<WOERTER.length;i++)t+=i<sterne?"⭐":"☆";sterneEl.textContent=t}
+
+function neueRunde(){
+  var wort=reihe[idx];gelegt=[];gesperrt=false;
+  // Silben mit 1 Ablenker aus anderem Wort
+  var fremd=mischen(WOERTER.filter(function(x){return x!==wort}))[0].s[0];
+  var teile=wort.s.concat(wort.s.indexOf(fremd)<0?[fremd]:[]);
+  kacheln=mischen(teile.map(function(t,i){return {t:t,benutzt:false,id:i}}));
+  zeichne();
 }
-function start(i){L=LEVELS[i];round=0;first=0;next()}
-function head(){
-  return `<div class="top"><button class="btn alt" id="back">← Menü</button><div class="dots">${[0,1,2,3,4].map(i=>i<round?'⭐':(i==round?'🔹':'▫️')).join('')}</div></div><div class="tag">${L.stufe}</div><div class="task">${L.task}</div>`;
-}
-function next(){
-  if(round>=5)return finish();
-  tries=0;done=false;
-  const c=pick(COLORS);
-  if(L.kind==='pick')return pickRound(c);
-  const {W,H,kind}=L,left=[],user=[];
-  for(let r=0;r<H;r++){left.push([]);user.push(Array(W).fill(0));
-    for(let k=0;k<W;k++)left[r].push(kind==='cubes'?(Math.random()<.2?0:1+R(3)):(Math.random()<(kind==='dots'?.38:.5)?1:0));}
-  let n=left.flat().filter(Boolean).length;
-  if(kind!=='cubes'&&n<3){left[0][0]=left[1][1]=left[2][2%W]=1}
-  state={left,user,W,H,kind};
-  let h=head()+`<div class="board" style="--w:${W};--c:${c}">`;
-  for(let r=0;r<H;r++){
-    for(let k=0;k<W;k++)h+=`<div class="cell fix">${inner(kind,left[r][k])}</div>`;
-    h+='<div class="axis"></div>';
-    for(let k=0;k<W;k++)h+=`<div class="cell me" data-r="${r}" data-k="${k}"></div>`;
+
+function zeichne(){
+  var wort=reihe[idx];
+  var h='<button class="bild" id="bild" aria-label="Wort anhören">'+wort.b+'</button><br>'
+       +'<button class="hoer" id="hoer">🔊 Anhören</button>'
+       +'<div class="felder" id="felder">';
+  for(var i=0;i<wort.s.length;i++){
+    if(gelegt[i]) h+='<button class="feld voll" data-pos="'+i+'" aria-label="Silbe zurücknehmen">'+gelegt[i].t+'</button>';
+    else h+='<div class="feld"></div>';
   }
-  h+='</div><div class="msg" id="msg"></div><button class="btn go" id="chk">Fertig! ✔</button>';
-  app.innerHTML=h;wire();
-  app.querySelectorAll('.me').forEach(el=>el.onclick=()=>{
-    if(done)return;const r=+el.dataset.r,k=+el.dataset.k;
-    state.user[r][k]=kind==='cubes'?(state.user[r][k]+1)%4:1-state.user[r][k];
-    el.innerHTML=inner(kind,state.user[r][k]);
-    el.classList.remove('bad');
-  });
-  document.getElementById('chk').onclick=check;
+  h+='</div><div class="kacheln" id="kacheln">';
+  kacheln.forEach(function(k,i){h+='<button class="kachel" data-k="'+i+'"'+(k.benutzt?' disabled':'')+'>'+k.t+'</button>'});
+  h+='</div><div class="rueck" id="rueck" role="status" aria-live="polite">&nbsp;</div>'
+    +'<button class="weiter" id="weiter">Weiter ➜</button>';
+  karte.innerHTML=h;
+  document.getElementById("bild").onclick=document.getElementById("hoer").onclick=function(){sprich(wort.w)};
+  Array.prototype.forEach.call(document.querySelectorAll(".kachel"),function(b){b.onclick=function(){waehle(+b.getAttribute("data-k"))}});
+  Array.prototype.forEach.call(document.querySelectorAll(".feld.voll"),function(b){b.onclick=function(){zurueck(+b.getAttribute("data-pos"))}});
 }
-function inner(kind,v){
-  if(!v)return '';
-  if(kind==='dots')return '<div class="dot"></div>';
-  if(kind==='fill')return '<div class="fill"></div>';
-  return '<div class="cubes">'+'<i></i>'.repeat(v)+'</div><span class="num">'+v+'</span>';
+
+function waehle(i){
+  if(gesperrt||kacheln[i].benutzt)return;
+  var wort=reihe[idx];
+  if(gelegt.length>=wort.s.length)return;
+  kacheln[i].benutzt=true;gelegt.push(kacheln[i]);zeichne();
+  if(gelegt.length===wort.s.length)pruefe();
 }
-function wire(){document.getElementById('back').onclick=menu}
-function check(){
-  if(done)return;
-  const {left,user,W,H}=state,bad=[];
-  for(let r=0;r<H;r++)for(let k=0;k<W;k++)
-    if(user[r][k]!==left[r][W-1-k])bad.push([r,k]);
-  const msg=document.getElementById('msg');
-  if(!bad.length){
-    done=true;if(tries===0)first++;
-    msg.className='msg ok';msg.textContent=pick(['Super gespiegelt! 🎉','Genau richtig! ⭐','Toll gemacht! 👏']);
-    nextBtn();
+function zurueck(pos){
+  if(gesperrt||pos!==gelegt.length-1)return;
+  gelegt.pop().benutzt=false;zeichne();
+}
+
+function pruefe(){
+  var wort=reihe[idx];
+  var richtig=gelegt.every(function(k,i){return k.t===wort.s[i]});
+  var r=document.getElementById("rueck");
+  r.classList.add("zeigen");
+  if(richtig){
+    gesperrt=true;sterne++;zeigeSterne();
+    r.textContent=zufall(LOB)+" "+wort.s.join("-")+" – "+wort.w+" ✔";
+    sprich(wort.w);
+    var w=document.getElementById("weiter");
+    w.textContent=idx<reihe.length-1?"Weiter ➜":"Fertig ➜";
+    w.classList.add("zeigen");w.focus();
+    w.onclick=function(){idx++;if(idx<reihe.length)neueRunde();else ende()};
   }else{
-    tries++;
-    msg.className='msg no';
-    msg.textContent=bad.length===1?'Fast! Ein Feld stimmt noch nicht.':'Schau nochmal genau hin. Was ist links, was muss rechts sein?';
-    bad.forEach(([r,k])=>{const el=app.querySelector(`.me[data-r="${r}"][data-k="${k}"]`);el.classList.remove('bad');void el.offsetWidth;el.classList.add('bad')});
+    r.textContent=zufall(TROST);
+    gesperrt=true;
+    setTimeout(function(){
+      gelegt.forEach(function(k){k.benutzt=false});gelegt=[];gesperrt=false;zeichne();
+      var r2=document.getElementById("rueck");r2.textContent=r.textContent;r2.classList.add("zeigen");
+    },1600);
   }
 }
-function nextBtn(){
-  const b=document.getElementById('chk');b.textContent=round>=4?'Zum Ergebnis':'Weiter →';
-  b.onclick=()=>{round++;next()};
+
+function ende(){
+  karte.innerHTML='<div class="bild" style="cursor:default">🏆</div>'
+   +'<p class="ende">Geschafft! Du hast alle Herbstwörter gebaut.<br>'+sterneEl.textContent+'</p>'
+   +'<div class="rueck zeigen">Das war richtig gut! Bravo! 🎃</div><br>'
+   +'<button class="weiter zeigen" id="neu">Nochmal spielen</button>';
+  document.getElementById("neu").onclick=start;
 }
-function fig(grid,c){return `<div class="mini" style="--c:${c}">`+grid.flat().map(v=>`<div class="${v?'on':''}"></div>`).join('')+'</div>'}
-function pickRound(c){
-  const W=L.W,H=L.H;let half;
-  do{half=Array.from({length:H},()=>Array.from({length:W},()=>Math.random()<.5?1:0))}while(half.flat().filter(Boolean).length<5||half.flat().filter(Boolean).length>10);
-  const sym=half.map(row=>[...row,...[...row].reverse()]);
-  const asym=()=>{const g=sym.map(r=>[...r]);const flips=1+R(2);
-    for(let i=0;i<flips;i++){const r=R(H),k=W+R(W);g[r][k]=1-g[r][k]}
-    return JSON.stringify(g)===JSON.stringify(sym)?asym():g};
-  const opts=shuffle([{g:sym,ok:true},{g:asym(),ok:false},{g:asym(),ok:false}]);
-  app.innerHTML=head()+'<div class="opts">'+opts.map((o,i)=>`<button class="opt" data-i="${i}">${fig(o.g,c)}</button>`).join('')+'</div><div class="msg" id="msg"></div><div id="act"></div>';
-  wire();
-  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
-    if(done)return;const o=opts[+b.dataset.i],msg=document.getElementById('msg');
-    if(o.ok){
-      done=true;if(tries===0)first++;b.classList.add('good');
-      msg.className='msg ok';msg.textContent=pick(['Richtig! Beide Seiten sind gleich. 🎉','Genau! Das ist symmetrisch. ⭐']);
-      document.getElementById('act').innerHTML=`<button class="btn go" id="nx">${round>=4?'Zum Ergebnis':'Weiter →'}</button>`;
-      document.getElementById('nx').onclick=()=>{round++;next()};
-    }else{
-      tries++;b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');
-      msg.className='msg no';msg.textContent='Nicht ganz. Stell dir einen Spiegel in der Mitte vor.';
-    }
-  });
-}
-function finish(){
-  const s=first>=5?3:first>=3?2:1;
-  stars[L.id]=Math.max(stars[L.id]||0,s);
-  app.innerHTML=`<h1>Geschafft! 🎉</h1><div class="big">${'★'.repeat(s)}</div><p class="sub">${first} von 5 gleich beim ersten Mal richtig.</p><button class="btn go" id="again">Nochmal spielen</button> <button class="btn alt" id="back">Zum Menü</button>`;
-  document.getElementById('again').onclick=()=>start(LEVELS.indexOf(L));
-  wire();
-}
-menu();
+start();
 </script>
 </body>
 </html>
